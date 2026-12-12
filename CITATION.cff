@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "pause is an independent implementation of PAUSE. If you use it in research, please cite the paper below."
+title: "pause: one plan before your coding agent's first source-code edit"
+type: software
+authors:
+  - given-names: Manuel
+    family-names: Paulo
+    alias: manuelpaulo
+version: 0.1.0
+date-released: 2026-12-12
+license: MIT
+repository-code: "https://github.com/manuelpaulo/pause"
+keywords:
+  - claude-code
+  - coding-agents
+  - swe-bench
+  - planning
+preferred-citation:
+  type: article
+  title: "PAUSE: Search-Free Steering of Coding Agents Before Their First Source-Code Edit"
+  authors:
+    - given-names: Viral
+      family-names: Patel
+    - given-names: Boyin
+      family-names: Tan
+    - given-names: Jason
+      family-names: Xue
+    - given-names: Youcheng
+      family-names: Sun
+  year: 2026
+  journal: "arXiv preprint"
+  url: "https://arxiv.org/abs/2610.29870"
+  identifiers:
+    - type: other
+      value: "arXiv:2610.29870"
