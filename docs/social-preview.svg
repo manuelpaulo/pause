@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" font-family="Inter,Segoe UI,Helvetica,Arial,sans-serif">
+<rect width="1280" height="640" fill="#0d1117"/><rect width="1280" height="8" fill="#f0b429"/>
+<rect x="90" y="120" width="34" height="120" rx="8" fill="#f0b429"/><rect x="146" y="120" width="34" height="120" rx="8" fill="#f0b429"/>
+<text x="215" y="228" fill="#e6edf3" font-size="110" font-weight="800">pause</text>
+<text x="90" y="320" fill="#9aa4b2" font-size="42">One plan before your coding agent's</text>
+<text x="90" y="374" fill="#9aa4b2" font-size="42">first source-code edit.</text>
+<text x="90" y="460" fill="#7bd88f" font-size="34" font-weight="700">+16.8% on SWE-bench Verified in the paper</text>
+<text x="90" y="560" fill="#6b7280" font-size="26">Claude Code plugin · portable skill for Codex, Cursor, Gemini CLI · arXiv:2610.29870</text>
+</svg>

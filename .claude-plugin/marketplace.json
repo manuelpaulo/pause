@@ -1,0 +1,14 @@
+{
+  "name": "pause",
+  "owner": {
+    "name": "manuelpaulo"
+  },
+  "plugins": [
+    {
+      "name": "pause",
+      "source": "./",
+      "description": "One plan before the first source-code edit (PAUSE, arXiv:2610.29870)."
+    }
+  ],
+  "description": "PAUSE for Claude Code: one plan before the first source-code edit (arXiv:2610.29870)."
+}

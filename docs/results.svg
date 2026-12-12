@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="400" viewBox="0 0 960 400" font-family="Inter,Segoe UI,Helvetica,Arial,sans-serif">
+<rect width="960" height="400" rx="14" fill="#0d1117"/>
+<text x="30" y="40" fill="#e6edf3" font-size="20" font-weight="700">What the paper measured</text>
+<text x="30" y="62" fill="#9aa4b2" font-size="12">PAUSE, arXiv:2610.29870. Qwen3-coder as Executor, GPT-5.6 Sol as Planner. Not measured with this plugin.</text>
+<text x="314" y="124" fill="#e6edf3" font-size="15" text-anchor="end">SWE-bench Verified</text>
+<text x="314" y="142" fill="#9aa4b2" font-size="12" text-anchor="end">OpenHands</text>
+<rect x="330" y="110" width="520" height="28" rx="6" fill="#21262d"/>
+<rect x="330" y="110" width="218" height="28" rx="6" fill="#7bd88f"/>
+<text x="558" y="129" fill="#7bd88f" font-size="14" font-weight="700">+16.8% resolution</text>
+<text x="314" y="194" fill="#e6edf3" font-size="15" text-anchor="end">SWE-bench Multilingual</text>
+<text x="314" y="212" fill="#9aa4b2" font-size="12" text-anchor="end">SWE-agent</text>
+<rect x="330" y="180" width="520" height="28" rx="6" fill="#21262d"/>
+<rect x="330" y="180" width="191" height="28" rx="6" fill="#7bd88f"/>
+<text x="531" y="199" fill="#7bd88f" font-size="14" font-weight="700">+14.7% resolution</text>
+<text x="314" y="264" fill="#e6edf3" font-size="15" text-anchor="end">Failed Verified tasks recovered</text>
+<text x="314" y="282" fill="#9aa4b2" font-size="12" text-anchor="end">offline</text>
+<rect x="330" y="250" width="520" height="28" rx="6" fill="#21262d"/>
+<rect x="330" y="250" width="460" height="28" rx="6" fill="#79c0ff"/>
+<text x="800" y="269" fill="#79c0ff" font-size="14" font-weight="700">35.4%</text>
+<text x="30" y="330" fill="#f0b429" font-size="15" font-weight="700">Cost</text>
+<text x="30" y="354" fill="#9aa4b2" font-size="13">Comparable to a periodic overseer (SICA) at about 11–15% of its Planner cost. Resuming with a plan used 33–41% fewer</text>
+<text x="30" y="372" fill="#9aa4b2" font-size="13">Executor tokens than restarting. Beat a rule-triggered advisor (LivePlan) by 3.2–3.7 points at similar cost.</text>
+</svg>

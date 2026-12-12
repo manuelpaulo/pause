@@ -1,0 +1,17 @@
+{
+  "description": "PAUSE: one plan before the first source-code edit (arXiv:2610.29870)",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|MultiEdit|Write|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/pause_gate.py\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

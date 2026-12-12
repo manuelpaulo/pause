@@ -1,0 +1,20 @@
+{
+  "name": "pause",
+  "version": "0.1.0",
+  "description": "One plan before the first source-code edit. An implementation of PAUSE (arXiv:2610.29870) for Claude Code: holds back the agent's first edit, has a separate planner write one repair plan, then lets the agent continue.",
+  "author": {
+    "name": "manuelpaulo"
+  },
+  "homepage": "https://github.com/manuelpaulo/pause",
+  "repository": "https://github.com/manuelpaulo/pause",
+  "license": "MIT",
+  "keywords": [
+    "claude-code",
+    "hooks",
+    "planning",
+    "coding-agents",
+    "swe-bench",
+    "agent-skills"
+  ],
+  "icon": ".claude-plugin/icon.png"
+}

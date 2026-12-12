@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="380" viewBox="0 0 960 380" font-family="Inter,Segoe UI,Helvetica,Arial,sans-serif">
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<rect width="960" height="380" rx="14" fill="#0d1117"/>
+<text x="30" y="40" fill="#e6edf3" font-size="20" font-weight="700">One checkpoint, at the moment that matters</text>
+<line x1="40" y1="150" x2="920" y2="150" stroke="#30363d" stroke-width="6" stroke-linecap="round"/>
+<circle cx="90" cy="150" r="13" fill="#79c0ff"/>
+<text x="90" y="112" fill="#e6edf3" font-size="16" font-weight="700" text-anchor="middle">Explore</text>
+<text x="90" y="190" fill="#9aa4b2" font-size="12" text-anchor="middle">read files, grep</text>
+<circle cx="250" cy="150" r="13" fill="#79c0ff"/>
+<text x="250" y="112" fill="#e6edf3" font-size="16" font-weight="700" text-anchor="middle">Reproduce</text>
+<text x="250" y="190" fill="#9aa4b2" font-size="12" text-anchor="middle">run the failing test</text>
+<circle cx="420" cy="150" r="13" fill="#ff6b6b"/>
+<text x="420" y="112" fill="#e6edf3" font-size="16" font-weight="700" text-anchor="middle">First edit</text>
+<text x="420" y="190" fill="#9aa4b2" font-size="12" text-anchor="middle">held back by the hook</text>
+<circle cx="760" cy="150" r="13" fill="#7bd88f"/>
+<text x="760" y="112" fill="#e6edf3" font-size="16" font-weight="700" text-anchor="middle">Continue</text>
+<text x="760" y="190" fill="#9aa4b2" font-size="12" text-anchor="middle">same session + plan</text>
+<text x="420" y="76" fill="#ff6b6b" font-size="12" text-anchor="middle">~60% into a typical run</text>
+<rect x="470" y="225" width="250" height="110" rx="12" fill="#161b22" stroke="#f0b429" stroke-width="2"/>
+<text x="595" y="256" fill="#f0b429" font-size="16" font-weight="700" text-anchor="middle">pause-planner</text>
+<text x="595" y="280" fill="#9aa4b2" font-size="12" text-anchor="middle">fresh context, stronger model</text>
+<text x="595" y="298" fill="#9aa4b2" font-size="12" text-anchor="middle">reads the transcript + code</text>
+<text x="595" y="316" fill="#9aa4b2" font-size="12" text-anchor="middle">writes ONE repair plan</text>
+<path d="M420,198 C420,260 440,280 468,280" fill="none" stroke="#6b7280" stroke-width="2" marker-end="url(#a)"/>
+<path d="M722,280 C760,280 760,240 760,202" fill="none" stroke="#6b7280" stroke-width="2" marker-end="url(#a)"/>
+<text x="30" y="362" fill="#9aa4b2" font-size="12">Once per session. New files never trigger it. If no plan appears, the edit goes through after two tries.</text>
+</svg>
