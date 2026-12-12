@@ -51,17 +51,57 @@ plugin uses by default (the planner runs on Opus).
 1. A `PreToolUse` hook watches `Edit`, `MultiEdit`, `Write` and `NotebookEdit`.
 2. On the first edit to a **source file that already exists** (tracked by git,
    with a code extension), it denies the edit once, writes a condensed copy of
-   the session to `.claude/pause/<session>/context.md`, and tells the agent
+   the session to `.pause/<session>/context.md`, and tells the agent
    to call the `pause-planner` subagent.
 3. `pause-planner` (Opus, read-only tools plus one file write) reads the
-   context and the code and writes `.claude/pause/<session>/plan.md`.
+   context and the code and writes `.pause/<session>/plan.md`.
 4. The agent retries the edit, which now goes through, and follows the plan.
 
 Everything else passes untouched: new files (reproduction scripts, scratch
 tests), docs, config, and every edit after the first. If the agent ignores the
 checkpoint, the edit goes through on the third try, so it can never get stuck.
-If the hook itself fails, the edit is allowed. `.claude/pause/` ignores itself
-in git.
+If the hook itself fails, the edit is allowed. `.pause/` ignores itself
+in git. (It is not under `.claude/` because Claude Code protects that
+folder, and the planner could not write its plan there.)
+
+## A real run
+
+Claude Code 2.1.339 on 12 December 2026, with Haiku 5.5 as both the agent and
+the planner (to keep the test cheap: about $0.01 in all). The task, in a tiny
+repo: *"The test in tests/test_stats.py fails. Find the bug and fix it, then
+run the test."* The bug: `average()` divides by `len(xs) - 1`.
+
+The agent read the code, ran the test, and tried to edit `src/stats.py`. The
+hook held the edit (shortened):
+
+```
+PAUSE (one-time checkpoint before your first source-code edit). This edit to
+src/stats.py has not run yet. Before editing, get a repair plan from a separate
+planner:
+1. Launch the `pause:pause-planner` subagent now (Task/Agent tool). The context
+   file is already written: do not write it yourself. Give the planner these
+   paths: context=.pause/<session>/context.md, plan=.pause/<session>/plan.md ...
+```
+
+The agent called `pause:pause-planner`, which read the context and both files
+and wrote the plan. Its first lines:
+
+```
+# Plan
+## Root cause
+`average()` in `src/stats.py` divides by `len(xs) - 1` instead of `len(xs)`, so
+`average([2, 4, 6])` returns `12 / 2 = 6.0` instead of `4`. The Executor's
+diagnosis is correct. I read both files and the traceback matches. Certainty: high.
+## Change
+1. `src/stats.py`, `average()`: change the return line from
+   `return sum(xs) / (len(xs) - 1)` to `return sum(xs) / len(xs)`. ...
+## Do not
+- Do not edit `tests/test_stats.py`. Its assertion is correct.
+```
+
+The retried edit went through, the test printed `ok`, and `git status` showed
+only `src/stats.py` changed. A one-line bug gains nothing from a plan; the run
+shows the mechanics, not the benefit.
 
 ## Install
 

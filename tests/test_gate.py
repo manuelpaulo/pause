@@ -41,7 +41,7 @@ class Repo(unittest.TestCase):
                 "tool_input": {"file_path": os.path.join(self.dir, path)}}
 
     def plan_path(self, session="s1"):
-        return os.path.join(self.dir, ".claude", "pause", session, "plan.md")
+        return os.path.join(self.dir, ".pause", session, "plan.md")
 
     def write_plan(self, session="s1"):
         with open(self.plan_path(session), "w") as f:
@@ -60,6 +60,13 @@ class SourceSetTest(Repo):
 
     def test_outside_repo_does_not_count(self):
         self.assertFalse(pg.is_source_edit("Edit", {"file_path": "/etc/hosts.py"}, self.dir))
+
+    def test_own_state_files_do_not_count(self):
+        os.makedirs(os.path.join(self.dir, ".pause", "s1"))
+        p = os.path.join(self.dir, ".pause", "s1", "plan.py")
+        open(p, "w").close()
+        git(self.dir, "add", "-f", p)
+        self.assertFalse(pg.is_source_edit("Write", {"file_path": p}, self.dir))
 
     def test_read_tool_ignored(self):
         self.assertFalse(pg.is_source_edit("Read", {"file_path": "src/app.py"}, self.dir))
@@ -86,8 +93,8 @@ class FlowTest(Repo):
         self.assertEqual(out["hookSpecificOutput"]["permissionDecision"], "deny")
         reason = out["hookSpecificOutput"]["permissionDecisionReason"]
         self.assertIn("pause-planner", reason)
-        self.assertIn(os.path.join(".claude", "pause", "s1", "plan.md"), reason)
-        ctx = os.path.join(self.dir, ".claude", "pause", "s1", "context.md")
+        self.assertIn(os.path.join(".pause", "s1", "plan.md"), reason)
+        ctx = os.path.join(self.dir, ".pause", "s1", "context.md")
         with open(ctx) as f:
             text = f.read()
         self.assertIn("Fix the off-by-one", text)       # the task
@@ -120,7 +127,7 @@ class FlowTest(Repo):
         pg.decide(self.event("src/app.py"))
         out = subprocess.run(["git", "-C", self.dir, "status", "--porcelain"],
                              capture_output=True, text=True).stdout
-        self.assertNotIn(".claude", out)
+        self.assertNotIn(".pause", out)
 
     def test_cli_fails_open_on_garbage(self):
         p = subprocess.run([sys.executable, os.path.join(HERE, "..", "hooks", "pause_gate.py")],
@@ -145,6 +152,19 @@ class CondenseTest(unittest.TestCase):
         text = pg.condense(TRANSCRIPT, limit=2500)
         self.assertLess(len(text), 4000)
         self.assertIn("Fix the off-by-one", text)
+
+    def test_drops_system_reminders(self):
+        d = tempfile.mkdtemp()
+        try:
+            p = os.path.join(d, "t.jsonl")
+            with open(p, "w") as f:
+                f.write(json.dumps({"type": "user", "message": {"role": "user", "content":
+                        "<system-reminder>\nemail: a@b.c\n</system-reminder>Fix the bug"}}) + "\n")
+            text = pg.condense(p)
+            self.assertIn("Fix the bug", text)
+            self.assertNotIn("a@b.c", text)
+        finally:
+            shutil.rmtree(d)
 
     def test_missing_transcript(self):
         self.assertIn("not available", pg.condense("/nope.jsonl"))

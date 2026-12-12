@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -31,8 +32,10 @@ CODE_EXT = set("""
 .ml .clj .sh .bash .zsh .ps1 .sql .vue .svelte .zig .nim .sol .tf .groovy .pl .pm
 """.split())
 EDIT_TOOLS = {"Edit", "MultiEdit", "Write", "NotebookEdit"}
-STATE_DIR = os.path.join(".claude", "pause")
+STATE_DIR = ".pause"  # not under .claude/: Claude Code protects that folder, so the planner could not write there
 CONTEXT_CHARS = 60000
+# Harness notes injected into user turns: noise for the planner, and they may hold personal data.
+REMINDER = re.compile(r"<system-reminder>.*?</system-reminder>", re.S)
 
 
 def _extensions() -> set:
@@ -77,7 +80,7 @@ def is_source_edit(tool: str, tool_input: dict, cwd: str) -> bool:
     path = os.path.realpath(path)
     if os.path.splitext(path)[1].lower() not in _extensions():
         return False
-    if (os.sep + ".claude" + os.sep) in path:
+    if (os.sep + ".claude" + os.sep) in path or (os.sep + STATE_DIR + os.sep) in path:
         return False
     root = _git_root(cwd)
     if root:
@@ -127,7 +130,7 @@ def condense(transcript_path: str, limit: int = CONTEXT_CHARS) -> str:
                 role = msg.get("role") or rec.get("type")
                 if role not in ("user", "assistant"):
                     continue
-                text = _text_of(msg.get("content", "")).strip()
+                text = REMINDER.sub("", _text_of(msg.get("content", ""))).strip()
                 if text:
                     turns.append((role, text))
     except OSError:
@@ -223,8 +226,9 @@ def decide(event: dict) -> dict | None:
         "PAUSE (one-time checkpoint before your first source-code edit). "
         "This edit to %s has not run yet. Before editing, get a repair plan from a "
         "separate planner:\n"
-        "1. Launch the `pause-planner` subagent (named `pause:pause-planner` when installed as a plugin). Give it these paths: context=%s, plan=%s. "
-        "Add, in at most 10 lines, what you found: the root cause you suspect, the files "
+        "1. Launch the `pause:pause-planner` subagent now (Task/Agent tool). The context file is "
+        "already written: do not write it yourself. Give the planner these paths: context=%s, plan=%s, "
+        "and add, in at most 10 lines, what you found: the root cause you suspect, the files "
         "involved, how you reproduced the problem.\n"
         "2. Read the plan it writes to %s.\n"
         "3. Continue in this session following that plan, then retry the edit. "

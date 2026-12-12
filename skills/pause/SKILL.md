@@ -11,8 +11,10 @@ separate planner reads what you found and writes one repair plan, and you
 continue with it. In the paper this raised SWE-bench resolution by 14.7-16.8%
 at a fraction of the cost of periodic supervision.
 
-In Claude Code with the `pause` plugin installed, a hook does this for you.
-Follow its message. Everywhere else, follow the steps below yourself.
+**In Claude Code with the `pause` plugin installed, do not follow these
+steps.** Make your edit as usual: the hook holds it, writes the context for
+you, and tells you which subagent to call. Everywhere else, follow the steps
+below yourself.
 
 ## When
 
@@ -25,8 +27,8 @@ one-line typo fixes the user dictated, or tasks with no code changes.
 ## Steps
 
 1. **Stop before the edit.** Do not make it yet.
-2. **Write the context** to `.claude/pause/context.md` (create the folder and
-   a `.gitignore` containing `*` inside `.claude/pause/`):
+2. **Write the context** to `.pause/context.md` (create the folder and
+   a `.gitignore` containing `*` inside `.pause/`):
    - the task, quoted exactly as the user gave it
    - what you did: files read, commands run, the key output (failing test,
      traceback, reproduction result)
@@ -34,7 +36,7 @@ one-line typo fixes the user dictated, or tasks with no code changes.
 3. **Get the plan from a fresh planner.**
    - If you can start a subagent (Task tool, `codex exec`, a second session),
      give it `context.md`, the instructions in `planner.md` next to this
-     file, and the output path `.claude/pause/plan.md`. Prefer your strongest
+     file, and the output path `.pause/plan.md`. Prefer your strongest
      available model for the planner.
    - If you cannot, do it yourself as a separate pass: re-read only
      `context.md` and the relevant files as if you were a reviewer who has
