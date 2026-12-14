@@ -7,6 +7,31 @@
 
 **One plan before your coding agent's first source-code edit.**
 
+## In plain words
+
+**The problem.** When an AI coding assistant fixes a bug, it first looks
+around, then forms a theory and starts changing code. Once it starts, it
+tends to stick with that first theory, even when it is wrong.
+
+**Why it matters.** A wrong first theory leads to a fix in the wrong place,
+or a change that hides the problem instead of solving it.
+
+**What this repo does.** At the exact moment the assistant is about to make
+its first change to the code, it pauses once. A second assistant, with a
+fresh mind, reads what was found so far, checks the diagnosis against the
+code, and writes one short repair plan. Then the first assistant carries on
+with that plan. In the paper, this single pause solved about 17% more tasks.
+
+**What we saw.** In a small test with Claude Haiku as both assistants, the
+pause happened, the planner confirmed the diagnosis, named the one line to
+change and warned not to touch the test. It cost about one cent. This shows
+it working; it is not a measurement of the gain.
+
+**Who it is for.** People who ask Claude Code (or Codex, Cursor and others)
+to fix bugs. It adds one extra step per task and nothing more.
+
+## For developers
+
 A Claude Code plugin (and a portable skill for Codex, Cursor, Gemini CLI and
 OpenCode) that implements **PAUSE**, from the paper
 [*PAUSE: Search-Free Steering of Coding Agents Before Their First Source-Code Edit*](https://arxiv.org/abs/2610.29870)
